@@ -6,7 +6,7 @@ A simple, easy-to-use Tax Invoice generator for **ACUTEX ENGINEERS**, designed t
 
 Open this link in your web browser (Chrome or Edge recommended):
 
-https://rishabhshahiitgn.github.io/acutex-billing/
+https://acutex-billing.vercel.app/
 
 ## Features
 
