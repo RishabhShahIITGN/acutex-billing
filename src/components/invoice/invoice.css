@@ -1,0 +1,737 @@
+/* ==========================================================================
+   ACUTEX ENGINEERS — Exact Physical A4 Print Replica Styles
+   All measurements use millimeters (mm) targeting A4 portrait (210mm x 297mm)
+   with 8mm left/right and 7.5mm top/bottom internal padding (194mm x 282mm).
+   ========================================================================== */
+
+:root {
+  --inv-ink: #1a1e30;
+  --inv-blue: #2f3670;
+  --inv-header-tint: #e2e4f0;
+  --inv-border: 0.35mm solid #1f2438;
+  --inv-rule: 0.25mm solid #1f2438;
+  --inv-radius: 2.5mm;
+}
+
+.inv-document {
+  display: flex;
+  flex-direction: column;
+  gap: 8mm;
+}
+
+.inv-page {
+  width: 210mm;
+  height: 297mm;
+  padding: 7.5mm 8mm;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: var(--inv-ink);
+  font-family: 'Liberation Sans', Arial, Helvetica, sans-serif;
+  font-size: 8.5pt;
+  line-height: 1.25;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.inv-page * {
+  box-sizing: border-box;
+}
+
+/* Shared rounded box style matching the 4 stacked printed boxes */
+.inv-box {
+  width: 194mm;
+  border: var(--inv-border);
+  border-radius: var(--inv-radius);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Box 1: Header Box (~43mm)
+   ========================================================================== */
+.inv-header-box {
+  height: 43mm;
+  flex-shrink: 0;
+  padding: 2mm 3.2mm 2mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.inv-header-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: start;
+  gap: 2mm;
+}
+
+.inv-original-label {
+  font-size: 8.5pt;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  padding-top: 0.3mm;
+  white-space: nowrap;
+}
+
+.inv-title-center {
+  text-align: center;
+}
+
+.inv-tax-title {
+  font-size: 10pt;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+}
+
+.inv-jurisdiction {
+  font-size: 7.8pt;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-top: 0.3mm;
+}
+
+.inv-contacts {
+  text-align: right;
+  font-size: 8pt;
+  font-weight: 700;
+  line-height: 1.26;
+  white-space: nowrap;
+}
+
+.inv-company-name {
+  text-align: center;
+  color: var(--inv-blue);
+  font-family: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.08em;
+  margin: -1.8mm 0 -0.2mm;
+  user-select: text;
+}
+
+.inv-word {
+  display: inline-block;
+  margin: 0 3.2mm;
+}
+
+.inv-word-first {
+  font-size: 30pt;
+}
+
+.inv-word-rest {
+  font-size: 21.5pt;
+  letter-spacing: 0.075em;
+}
+
+.inv-header-bottom {
+  display: grid;
+  grid-template-columns: 120.1fr 73.9fr;
+  align-items: end;
+  gap: 0;
+}
+
+.inv-business-desc {
+  font-size: 7.7pt;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+}
+
+.inv-business-heading {
+  font-weight: 600;
+  font-size: 7.9pt;
+  margin-bottom: 0.15mm;
+}
+
+.inv-company-address {
+  font-size: 7.9pt;
+  font-weight: 700;
+  line-height: 1.26;
+  padding-left: 2.5mm;
+}
+
+/* ==========================================================================
+   Box 2: Customer & Invoice Metadata Box (~35mm, vertical split at 61.9%)
+   ========================================================================== */
+.inv-meta-box {
+  min-height: 35mm;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 120.1fr 73.9fr;
+}
+
+.inv-customer-col {
+  border-right: var(--inv-border);
+  padding: 2.2mm 3mm 1.8mm 2.8mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5mm;
+}
+
+.inv-customer-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8mm;
+}
+
+.inv-ms-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.8mm;
+}
+
+.inv-ms-label {
+  font-size: 8.6pt;
+  font-weight: 700;
+  line-height: 1.1;
+  padding-bottom: 0.4mm;
+  white-space: nowrap;
+}
+
+.inv-line-slot {
+  flex: 1;
+  border-bottom: var(--inv-rule);
+  min-height: 5.2mm;
+  padding: 0 1mm 0.4mm;
+  font-size: 8.8pt;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.inv-ms-value {
+  font-weight: 700;
+}
+
+.inv-address-row {
+  padding-left: 8.5mm;
+  display: flex;
+}
+
+.inv-address-value {
+  font-weight: 500;
+  font-size: 8.2pt;
+}
+
+.inv-customer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2mm;
+  margin-top: 1mm;
+}
+
+.inv-party-gst {
+  font-size: 8.3pt;
+  display: flex;
+  align-items: baseline;
+  gap: 1.5mm;
+  flex-wrap: wrap;
+}
+
+.inv-field-label {
+  font-weight: 700;
+}
+
+.inv-party-gst-value {
+  font-weight: 700;
+  font-size: 8.5pt;
+  letter-spacing: 0.03em;
+}
+
+.inv-state-block {
+  text-align: right;
+  font-size: 8.1pt;
+  font-weight: 700;
+  line-height: 1.32;
+  white-space: nowrap;
+}
+
+.inv-state-val {
+  font-weight: 600;
+}
+
+.inv-docmeta-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.inv-docmeta-row {
+  flex: 1;
+  min-height: 8.6mm;
+  padding: 0 2.5mm;
+  border-bottom: var(--inv-border);
+  display: flex;
+  align-items: center;
+  font-size: 8.4pt;
+}
+
+.inv-docmeta-row:last-child {
+  border-bottom: none;
+}
+
+.inv-docmeta-single {
+  gap: 2mm;
+}
+
+.inv-docmeta-pair {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1.5mm;
+  align-items: center;
+}
+
+.inv-pair-left,
+.inv-pair-right {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5mm;
+  min-width: 0;
+}
+
+.inv-docmeta-val {
+  font-weight: 600;
+  font-size: 8.4pt;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inv-bold-val {
+  font-weight: 700;
+}
+
+/* Continuation strip for multi-page pages 2+ */
+.inv-continuation-strip {
+  height: 10mm;
+  flex-shrink: 0;
+  padding: 0 3mm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8.1pt;
+  background: #f5f6fb;
+}
+
+.inv-cont-left {
+  display: flex;
+  align-items: center;
+  gap: 2mm;
+  min-width: 0;
+}
+
+.inv-cont-sep {
+  color: #6b7280;
+}
+
+.inv-cont-party {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 90mm;
+}
+
+.inv-cont-right {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Box 3: Product Table + GST Summary + Fixed GSTIN Box
+   Exact 9 vertical grid divisions totaling 194.0mm:
+   Sr.(10) | HSN(12.5) | Desc(80) | Qty(20.5) | Rate Rs(14.5) | Ps(7.5) |
+   Per(15) | Amt Rs(23.5) | Ps(10.5)
+   ========================================================================== */
+.inv-table-box {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.inv-tbl-header {
+  height: 10mm;
+  flex-shrink: 0;
+  background: var(--inv-header-tint);
+  border-bottom: var(--inv-border);
+  display: grid;
+  grid-template-columns: 10fr 12.5fr 80fr 20.5fr 22fr 15fr 34fr;
+  font-size: 8.4pt;
+  font-weight: 700;
+}
+
+.inv-th {
+  border-right: var(--inv-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  line-height: 1.15;
+  padding: 0.6mm 0.8mm;
+}
+
+.inv-th-last {
+  border-right: none;
+}
+
+.inv-th-split {
+  justify-content: space-between;
+  padding: 0.7mm 0 0.6mm;
+}
+
+.inv-th-split-top {
+  line-height: 1.05;
+}
+
+.inv-th-split-sub {
+  width: 100%;
+  display: grid;
+  font-size: 7.9pt;
+  font-weight: 700;
+}
+
+.inv-th-rate .inv-th-split-sub {
+  grid-template-columns: 14.5fr 7.5fr;
+}
+
+.inv-th-amount .inv-th-split-sub {
+  grid-template-columns: 23.5fr 10.5fr;
+}
+
+.inv-th-split-sub span {
+  text-align: center;
+}
+
+/* Body area with full-height background vertical lines */
+.inv-tbl-body {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.inv-tbl-vlines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: 10fr 12.5fr 80fr 20.5fr 14.5fr 7.5fr 15fr 23.5fr 10.5fr;
+}
+
+.inv-vline {
+  border-right: var(--inv-border);
+  height: 100%;
+}
+
+.inv-vline-last {
+  height: 100%;
+}
+
+.inv-tbl-rows {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.inv-tbl-row {
+  display: grid;
+  grid-template-columns: 10fr 12.5fr 80fr 20.5fr 14.5fr 7.5fr 15fr 23.5fr 10.5fr;
+  min-height: 7mm;
+  font-size: 8.4pt;
+  line-height: 1.3;
+}
+
+.inv-td {
+  padding: 1.4mm 1.3mm;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.inv-td-sr {
+  text-align: center;
+  padding-left: 0.5mm;
+  padding-right: 0.5mm;
+}
+
+.inv-td-hsn {
+  text-align: center;
+  font-size: 7.7pt;
+  padding-left: 0.5mm;
+  padding-right: 0.5mm;
+}
+
+.inv-td-desc {
+  text-align: left;
+  white-space: pre-wrap;
+  padding-left: 1.8mm;
+  padding-right: 1.8mm;
+}
+
+.inv-td-qty {
+  text-align: right;
+  padding-right: 1.8mm;
+  font-variant-numeric: tabular-nums;
+}
+
+.inv-td-num {
+  text-align: right;
+  padding-left: 0.6mm;
+  padding-right: 1.2mm;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.inv-td-ps {
+  text-align: center;
+  padding-left: 0.4mm;
+  padding-right: 0.4mm;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.inv-td-per {
+  text-align: center;
+  font-size: 8pt;
+  padding-left: 0.8mm;
+  padding-right: 0.8mm;
+}
+
+/* Bottom Summary Row on final page (38mm height: 4 rows x 9.5mm) */
+.inv-summary-section {
+  height: 38mm;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 10fr 12.5fr 80fr 20.5fr 71fr;
+}
+
+.inv-sum-col-sr,
+.inv-sum-col-hsn,
+.inv-sum-col-desc,
+.inv-sum-col-qty {
+  border-right: var(--inv-border);
+  height: 100%;
+}
+
+.inv-sum-col-desc {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0 2.5mm 2.2mm;
+}
+
+.inv-gstin-box {
+  width: 100%;
+  border: var(--inv-border);
+  text-align: center;
+  padding: 1.65mm 1mm;
+  font-size: 10.3pt;
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.1;
+  background: #ffffff;
+}
+
+.inv-gst-grid {
+  display: grid;
+  grid-template-columns: 37fr 23.5fr 10.5fr;
+  grid-template-rows: repeat(4, 9.5mm);
+}
+
+.inv-gst-label,
+.inv-gst-rs,
+.inv-gst-ps {
+  border-top: var(--inv-border);
+  display: flex;
+  align-items: center;
+  font-size: 8.6pt;
+  padding: 0 1.6mm;
+}
+
+.inv-gst-label {
+  border-right: var(--inv-border);
+  font-weight: 700;
+}
+
+.inv-gst-pct-label {
+  justify-content: space-between;
+}
+
+.inv-gst-pct-right {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.inv-gst-rs {
+  border-right: var(--inv-border);
+  justify-content: flex-end;
+  padding-right: 1.2mm;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.inv-gst-ps {
+  justify-content: center;
+  padding: 0 0.4mm;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.inv-gst-net-label,
+.inv-gst-net-val {
+  font-weight: 700;
+  font-size: 8.9pt;
+}
+
+/* Intermediate page continued bar */
+.inv-continued-row {
+  height: 8mm;
+  flex-shrink: 0;
+  border-top: var(--inv-border);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 3mm;
+  font-size: 8pt;
+  font-weight: 600;
+  font-style: italic;
+  background: #f9fafc;
+}
+
+/* ==========================================================================
+   Box 4: Terms, Conditions & Signature Footer (~38mm)
+   ========================================================================== */
+.inv-footer-box {
+  min-height: 38mm;
+  flex-shrink: 0;
+  padding: 2.1mm 3mm 2.6mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.inv-terms-text {
+  margin: 0;
+  font-size: 7.9pt;
+  font-weight: 700;
+  line-height: 1.36;
+  text-align: justify;
+  letter-spacing: -0.005em;
+}
+
+.inv-footer-mid {
+  margin-top: 1.4mm;
+  font-size: 8.5pt;
+  font-weight: 700;
+  line-height: 1.34;
+}
+
+.inv-authority-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.inv-authority-center {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.inv-eoee {
+  text-align: right;
+  white-space: nowrap;
+  font-size: 8.3pt;
+}
+
+.inv-cheque-note {
+  text-align: center;
+  margin-top: 0.3mm;
+}
+
+.inv-signature-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 3mm;
+  margin-top: 4.5mm;
+  font-size: 9pt;
+  font-weight: 700;
+}
+
+.inv-sig-field {
+  display: flex;
+  align-items: flex-end;
+  white-space: nowrap;
+}
+
+.inv-sig-line {
+  display: inline-block;
+  width: 40mm;
+  border-bottom: var(--inv-rule);
+  margin-left: 1.6mm;
+  margin-bottom: 0.4mm;
+}
+
+.inv-signatory {
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Print Rules — Exact A4 portrait, zero dashboard chrome, selectable text
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  .inv-document {
+    gap: 0 !important;
+    display: block !important;
+  }
+
+  .inv-page {
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .inv-page-break {
+    page-break-after: always;
+    break-after: page;
+  }
+}
